@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wiki-memory"
+version = "0.1.0"
+description = "Writable procedural memory for AI agents with human-in-the-loop approval"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Vladyslav Pecherytsia"},
+]
+keywords = [
+    "ai",
+    "agent",
+    "memory",
+    "langchain",
+    "langgraph",
+    "knowledge-base",
+    "human-in-the-loop",
+    "procedural-memory",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+# Zero dependencies for core functionality
+dependencies = []
+
+[project.optional-dependencies]
+langchain = [
+    "langchain-core>=0.2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "langchain-core>=0.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/vladyslavpecherytsia/wiki-memory"
+Repository = "https://github.com/vladyslavpecherytsia/wiki-memory"
+Issues = "https://github.com/vladyslavpecherytsia/wiki-memory/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["wiki_memory"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
